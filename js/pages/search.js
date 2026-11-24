@@ -168,7 +168,13 @@ export async function render(box) {
       </aside>
       <section>
         <p class="sub hello">${u ? `Sveiki, ${esc((u.name || '').split(' ')[0] || u.shelter_name)}` : 'Gyvūnai, laukiantys namų visoje Lietuvoje'}</p>
-        <h1>Rask naują draugą</h1>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:nowrap">
+          <h1 style="margin:0;white-space:nowrap">Rask naują draugą</h1>
+          <button type="button" id="silly-gif" aria-label="Žaismingas animuotas paveiksliukas" title="Paspausk mane!" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;flex-shrink:0">
+            <img src="./js/art/Puffy_wag.gif" alt="" style="width:120px;height:120px;object-fit:contain">
+          </button>
+          <span class="sub small" id="silly-msg"></span>
+        </div>
         <div class="searchbar">
           <label class="search-input">${icon('search')}<input type="search" id="q" placeholder="Vardas, veislė ar miestas" value="${esc(F.q)}"></label>
           <button class="icon-btn dark only-mobile" id="open-filters" aria-label="Filtrai">${icon('sliders')}<span class="badge" id="fcount" hidden></span></button>
