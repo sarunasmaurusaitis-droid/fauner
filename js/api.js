@@ -1,6 +1,6 @@
 // Duomenų sluoksnis. Jei config.js užpildytas – naudojama Supabase duomenų bazė,
 // jei ne – demonstracinis režimas (duomenys saugomi tik šioje naršyklėje).
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=12';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=13';
 
 export const DEMO = !SUPABASE_URL || !SUPABASE_ANON_KEY;
 
@@ -8,7 +8,7 @@ const OWNER = 'owner:profiles!pets_owner_id_fkey(id,name,role,shelter_name,verif
 const PET_SELECT = `*, ${OWNER}`;
 const REQ_SELECT = `*, pet:pets(${PET_SELECT}), seeker:profiles!requests_seeker_id_fkey(id,name,city,avatar_url)`;
 
-import { compressImage } from './image.js?v=12';
+import { compressImage } from './image.js?v=13';
 export { compressImage };
 
 function check({ data, error }) {
@@ -35,11 +35,16 @@ async function createSupabaseApi() {
     async init() {
       const { data } = await sb.auth.getSession();
       await loadProfile(data.session);
-      sb.auth.onAuthStateChange(async (event, session) => {
-        if (event === 'PASSWORD_RECOVERY') { await loadProfile(session); recoveryCb?.(); return; }
-        const before = user?.id;
-        await loadProfile(session);
-        if (before !== user?.id) emit();
+      // Supabase holds an auth lock while this callback runs; awaiting other Supabase calls
+      // inside it can deadlock, so the work is deferred to the next tick.
+      sb.auth.onAuthStateChange((event, session) => {
+        setTimeout(async () => {
+          if (event === 'PASSWORD_RECOVERY') { await loadProfile(session); recoveryCb?.(); return; }
+          if (event === 'TOKEN_REFRESHED') return;
+          const before = user?.id;
+          await loadProfile(session);
+          if (before !== user?.id) emit();
+        }, 0);
       });
     },
     onChange(f) { listeners.add(f); },
@@ -177,4 +182,4 @@ async function createSupabaseApi() {
   return api;
 }
 
-export const api = DEMO ? (await import('./demo.js?v=12')).createDemoApi() : await createSupabaseApi();
+export const api = DEMO ? (await import('./demo.js?v=13')).createDemoApi() : await createSupabaseApi();

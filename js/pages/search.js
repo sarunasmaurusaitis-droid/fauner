@@ -1,8 +1,8 @@
 // Paieška ir filtrai (filtrai saugomi nuorodoje, todėl jais galima pasidalinti)
-import { api } from '../api.js?v=12';
-import { esc, $, $$, icon, petCard, bindHearts, ageMonths, plural } from '../app.js?v=12';
-import { CITIES, BREEDS, SPECIES, SPECIES_PLURAL, EYE_COLORS, FUR_COLORS, ANIMAL_HEIGHT, FUR_TYPE, EAR_TYPE } from '../data.js?v=12';
-import { combo, dualRange } from '../ui.js?v=12';
+import { api } from '../api.js?v=13';
+import { esc, $, $$, icon, petCard, bindHearts, ageMonths, plural } from '../app.js?v=13';
+import { CITIES, BREEDS, SPECIES, SPECIES_PLURAL, EYE_COLORS, FUR_COLORS, ANIMAL_HEIGHT, FUR_TYPE, EAR_TYPE } from '../data.js?v=13';
+import { combo, dualRange } from '../ui.js?v=13';
 
 const QUICK = [['', 'Visi'], ...SPECIES.map(s => [s, SPECIES_PLURAL[s]])];
 const TRAIT_SPECIES = ['Šuo', 'Katė'];
@@ -158,6 +158,7 @@ export async function render(box) {
         </label>
 
         <div id="mutt-box" hidden>
+          <p class="sub small">Rodomi tik gyvūnai, kurių profilyje nurodytos pasirinktos savybės.</p>
           <label class="f-label">Akių spalvos</label><div id="eye-color"></div>
           <label class="f-label">Kailio spalva(-os)</label><div id="fur-color"></div>
           <label class="f-label">Dydis</label><div id="animal-height"></div>
@@ -328,4 +329,4 @@ export async function render(box) {
   }));
   $('#open-filters', box).onclick = () => filters.classList.add('open');
   draw();
-}
+}

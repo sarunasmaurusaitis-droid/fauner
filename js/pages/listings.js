@@ -1,10 +1,10 @@
 // Skelbimai: skydelis / mano skelbimai, naujo skelbimo forma (4 žingsniai), redagavimas (vienas puslapis), kandidatai
-import { api } from '../api.js?v=12';
+import { api } from '../api.js?v=13';
 import { esc, $, $$, icon, go, back, toast, ageText, ageMonths, birthFrom, breedText, statusChip, photo, requireLogin,
-  confirmDialog, timeAgo, initial, isAdmin, plural } from '../app.js?v=12';
-import { reqChip, requestDetailsHtml } from './requests.js?v=12';
-import { CITIES, BREEDS, SPECIES, TRAITS, HEALTH, UNKNOWN_BREED, PHONE_RE, saleWords, EYE_COLORS, FUR_COLORS, ANIMAL_HEIGHT, FUR_TYPE, EAR_TYPE } from '../data.js?v=12';
-import { combo } from '../ui.js?v=12';
+  confirmDialog, timeAgo, initial, isAdmin, plural } from '../app.js?v=13';
+import { reqChip, requestDetailsHtml } from './requests.js?v=13';
+import { CITIES, BREEDS, SPECIES, TRAITS, HEALTH, UNKNOWN_BREED, PHONE_RE, saleWords, EYE_COLORS, FUR_COLORS, ANIMAL_HEIGHT, FUR_TYPE, EAR_TYPE } from '../data.js?v=13';
+import { combo } from '../ui.js?v=13';
 
 const STATUSES = ['Laukia namų', 'Rezervuotas', 'Rado namus'];
 const stClass = s => s === 'Laukia namų' ? 'st-wait' : s === 'Rezervuotas' ? 'st-res' : 'st-home';
@@ -151,12 +151,13 @@ const sections = {
     <div id="mutt-wrap" ${allowsMutt(pet) ? '' : 'hidden'}>
       <label class="check"><input type="checkbox" name="mixed" ${pet.mixed ? 'checked' : ''}> Mišrūnas</label>
       <div id="mutt-section">
-        <h3>Išvaizda ir dydis <span class="opt">(privaloma – pagal tai ieško filtrai)</span></h3>
-        <label>Akių spalvos <span class="req">*</span></label>${pillGroup('eye_color', EYE_COLORS, pet.eye_color || [], true)}
-        <label>Kailio spalva(-os) <span class="req">*</span></label>${pillGroup('fur_color', FUR_COLORS, pet.fur_color || [], true)}
-        <label>Dydis <span class="req">*</span></label>${pillGroup('height', ANIMAL_HEIGHT, pet.height || [], true)}
-        <label>Kailio tipas <span class="req">*</span></label>${pillGroup('fur_type', FUR_TYPE, pet.fur_type || [], true)}
-        <label>Ausys <span class="req">*</span></label>${pillGroup('ear_type', EAR_TYPE, pet.ear_type || [], true)}
+        <h3>Išvaizda ir dydis <span class="opt">(neprivaloma)</span></h3>
+        <p class="sub small">Užpildyk, kad gyvūną rastų ieškantys per „Daugiau filtrų“.</p>
+        <label>Akių spalvos</label>${pillGroup('eye_color', EYE_COLORS, pet.eye_color || [], true)}
+        <label>Kailio spalva(-os)</label>${pillGroup('fur_color', FUR_COLORS, pet.fur_color || [], true)}
+        <label>Dydis</label>${pillGroup('height', ANIMAL_HEIGHT, pet.height || [], true)}
+        <label>Kailio tipas</label>${pillGroup('fur_type', FUR_TYPE, pet.fur_type || [], true)}
+        <label>Ausys</label>${pillGroup('ear_type', EAR_TYPE, pet.ear_type || [], true)}
       </div>
     </div>
     <label>Amžius <span class="req">*</span></label>
@@ -273,13 +274,6 @@ function validate(pet, step) {
     if (!pet.name) return 'Įrašyk vardą';
     if (!pet.species) return 'Pasirink gyvūno rūšį';
     if (!pet.mixed && !pet.breed) return 'Pasirink veislę arba pažymėk „Mišrūnas“';
-    if (allowsMutt(pet)) {
-      if (!pet.eye_color?.length) return 'Pasirink bent vieną akių spalvą';
-      if (!pet.fur_color?.length) return 'Pasirink bent vieną kailio spalvą';
-      if (!pet.height?.length) return 'Pasirink dydį';
-      if (!pet.fur_type?.length) return 'Pasirink kailio tipą';
-      if (!pet.ear_type?.length) return 'Pasirink ausų tipą';
-    }
     if (pet._y * 12 + pet._m < 1) return 'Nurodyk amžių (bent 1 mėnesį)';
     if (pet._m > 11) return 'Mėnesių turi būti nuo 0 iki 11';
     if (!pet.sex) return 'Pasirink lytį';

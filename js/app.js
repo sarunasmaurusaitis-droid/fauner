@@ -1,12 +1,12 @@
 // Fauner – maršrutizatorius, išdėstymas ir bendros pagalbinės funkcijos
-import { api, DEMO } from './api.js?v=12';
-import * as search from './pages/search.js?v=12';
-import * as pet from './pages/pet.js?v=12';
-import * as requests from './pages/requests.js?v=12';
-import * as listings from './pages/listings.js?v=12';
-import * as admin from './pages/admin.js?v=12';
-import * as account from './pages/account.js?v=12';
-import * as info from './pages/info.js?v=12';
+import { api, DEMO } from './api.js?v=13';
+import * as search from './pages/search.js?v=13';
+import * as pet from './pages/pet.js?v=13';
+import * as requests from './pages/requests.js?v=13';
+import * as listings from './pages/listings.js?v=13';
+import * as admin from './pages/admin.js?v=13';
+import * as account from './pages/account.js?v=13';
+import * as info from './pages/info.js?v=13';
 
 // ---------- Pagalbinės funkcijos ----------
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

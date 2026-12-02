@@ -1,8 +1,8 @@
 // Paskyra: prisijungimas, registracija (18+), Google/Facebook, slaptažodžio atkūrimas, profilis, prieglaudos paraiška
-import { api, DEMO } from '../api.js?v=12';
-import { esc, $, $$, icon, go, toast, confirmDialog, requireLogin, initial, isAdmin } from '../app.js?v=12';
-import { CITIES } from '../data.js?v=12';
-import { combo } from '../ui.js?v=12';
+import { api, DEMO } from '../api.js?v=13';
+import { esc, $, $$, icon, go, toast, confirmDialog, requireLogin, initial, isAdmin } from '../app.js?v=13';
+import { CITIES } from '../data.js?v=13';
+import { combo } from '../ui.js?v=13';
 
 const ROLE_NAME = { user: 'Vartotojas', shelter: 'Prieglauda', admin: 'Administratorius' };
 const HERO = 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=900&q=80';
