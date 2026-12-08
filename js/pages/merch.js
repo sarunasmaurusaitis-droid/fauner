@@ -1,7 +1,7 @@
 // Parama ir atributika (filtrai saugomi nuorodoje, todėl jais galima pasidalinti)
-import { api } from '../api.js?v=11';
-import { esc, $, $$, icon, toast, plural } from '../app.js?v=11';
-import { combo } from '../ui.js?v=11';
+import { api } from '../api.js?v=13';
+import { esc, $, $$, icon, toast, plural } from '../app.js?v=13';
+import { combo } from '../ui.js?v=13';
 
 const CATEGORIES = ['Visi', 'Apranga', 'Puodeliai', 'Maišeliai', 'Lipdukai'];
 const SHELTERS = ['Kauno letenėlė', 'Vilniaus širdis', 'Klaipėdos uostas', 'Šiaulių letena', 'Panevėžio draugai'];
@@ -13,17 +13,18 @@ const PAGE_FUND = {
   goal: 1000
 };
 
-// Tik Fauner parduodama atributika (50 % uždarbio keliauja paremti prieglaudoms)
+
+  // Tik Fauner parduodama atributika (50 % uždarbio keliauja paremti prieglaudoms)
 const FAUNER_MERCH = [
   {
     id: 'fm-1',
-    title: '„Fauner“ organinės medvilnės džemperis',
+    title: '„Fauner“ marškinėliai',
     category: 'Apranga',
     price: 38,
     inStock: true,
     badge: '50% uždarbio keliaus paremti prieglaudoms',
     summary: 'Jaukus kasdienis džemperis su „Fauner“ simbolika.',
-    image: './js/art/Puffy_wag.gif'
+    image: './js/art/hoodie.jpeg'
   },
   {
     id: 'fm-2',
@@ -33,7 +34,7 @@ const FAUNER_MERCH = [
     inStock: true,
     badge: '50% uždarbio keliaus paremti prieglaudoms',
     summary: 'Patogus puodelis rytinei kavai ar arbatai.',
-    image: './js/art/Puffy_wag.gif'
+    image: './js/art/mug.jpg'
   },
   {
     id: 'fm-3',
@@ -43,7 +44,7 @@ const FAUNER_MERCH = [
     inStock: true,
     badge: '50% uždarbio keliaus paremti prieglaudoms',
     summary: 'Tvirtas daugkartinis krepšys su „Fauner“ logotipu.',
-    image: './js/art/Puffy_wag.gif'
+    image: './js/art/bag.jpg'
   },
   {
     id: 'fm-4',
@@ -53,7 +54,7 @@ const FAUNER_MERCH = [
     inStock: false,
     badge: '50% uždarbio keliaus paremti prieglaudoms',
     summary: 'Atsparūs drėgmei lipdukai nešiojamam kompiuteriui ar gertuvei.',
-    image: './js/art/Puffy_wag.gif'
+    image: './js/art/sticker.jpg'
   }
 ];
 

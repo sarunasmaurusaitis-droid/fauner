@@ -192,7 +192,7 @@ function navItems() {
   if (u.role === 'shelter') items.push(['skelbimai', 'grid', 'Skydelis']);
   items.push(['', 'search', 'Paieška'], ['issaugoti', 'heart', 'Išsaugoti']);
   if (u.role !== 'shelter') items.push(['skelbimai', 'home', 'Skelbimai']);
-  items.push(['zinutes', 'chat', 'Žinutės'], ['profilis', 'user', 'Profilis']);
+  items.push(['parama', 'paw', 'Parama'], ['zinutes', 'chat', 'Žinutės'], ['profilis', 'user', 'Profilis']);
   return items;
 }
 
@@ -215,7 +215,7 @@ function renderFooter() {
   $('#footer').innerHTML = `
     <div class="foot-inner">
       <div><span class="logo sm">fauner</span><p class="sub small">Nemokama gyvūnų priglaudimo platforma Lietuvoje. KTU studentų projektas.</p></div>
-      <nav><a href="#/apie">Apie Fauner</a><a href="#/apie#duk">DUK</a><a href="#/taisykles">Taisyklės</a><a href="#/privatumas">Privatumo politika</a><a href="#/kontaktai">Kontaktai</a></nav>
+      <nav><a href="#/apie">Apie Fauner</a><a href="#/apie#duk">DUK</a><a href="#/taisykles">Taisyklės</a><a href="#/privatumas">Privatumo politika</a><a href="#/kontaktai">Kontaktai</a><a href="#/parama">Parama ir atributika</a></nav>
     </div>`;
 }
 
@@ -257,7 +257,7 @@ async function router() {
   const [pathq, anchor] = raw.split('#');
   const path = pathq.split('?')[0].replace(/\/$/, '');
   // Prisijungęs per Google / Facebook, bet dar nepatvirtinęs 18+ → pirma užbaigti registraciją
-  const free = ['uzbaigti-registracija', 'apie', 'taisykles', 'privatumas', 'kontaktai', 'naujas-slaptazodis', 'parama'];
+  const free = ['uzbaigti-registracija', 'apie', 'parama', 'taisykles', 'privatumas', 'kontaktai', 'naujas-slaptazodis'];
   if (api.user && !api.user.onboarded && !free.includes(path)) { go('uzbaigti-registracija'); return; }
   renderShell(path);
   const main = $('#main');
