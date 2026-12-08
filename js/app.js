@@ -7,6 +7,7 @@ import * as listings from './pages/listings.js?v=11';
 import * as admin from './pages/admin.js?v=11';
 import * as account from './pages/account.js?v=11';
 import * as info from './pages/info.js?v=11';
+import * as merch from './pages/merch.js?v=11';
 
 // ---------- Pagalbinės funkcijos ----------
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -44,6 +45,7 @@ const ICONS = {
   phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/>',
   ban: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
   up: '<path d="m18 15-6-6-6 6"/>',
+  paw: '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
 };
 export const icon = (name, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 
@@ -183,7 +185,7 @@ export const unread = {
 // ---------- Navigacija pagal rolę ----------
 function navItems() {
   const u = api.user;
-  if (!u) return [['', 'search', 'Paieška'], ['apie', 'home', 'Apie Fauner'], ['prisijungti', 'user', 'Prisijungti']];
+  if (!u) return [['', 'search', 'Paieška'], ['apie', 'home', 'Apie Fauner'], ['parama', 'paw', 'Parama'], ['prisijungti', 'user', 'Prisijungti']];
   const items = [];
   if (u.role === 'admin') items.push(['admin', 'shield', 'Admin']);
   if (u.role === 'shelter') items.push(['skelbimai', 'grid', 'Skydelis']);
@@ -244,6 +246,7 @@ const routes = [
   [/^taisykles$/, info.renderRules],
   [/^privatumas$/, info.renderPrivacy],
   [/^kontaktai$/, info.renderContacts],
+  [/^parama$/, merch.render],
 ];
 
 let renderId = 0;
@@ -253,7 +256,7 @@ async function router() {
   const [pathq, anchor] = raw.split('#');
   const path = pathq.split('?')[0].replace(/\/$/, '');
   // Prisijungęs per Google / Facebook, bet dar nepatvirtinęs 18+ → pirma užbaigti registraciją
-  const free = ['uzbaigti-registracija', 'apie', 'taisykles', 'privatumas', 'kontaktai', 'naujas-slaptazodis'];
+  const free = ['uzbaigti-registracija', 'apie', 'taisykles', 'privatumas', 'kontaktai', 'naujas-slaptazodis', 'parama'];
   if (api.user && !api.user.onboarded && !free.includes(path)) { go('uzbaigti-registracija'); return; }
   renderShell(path);
   const main = $('#main');
