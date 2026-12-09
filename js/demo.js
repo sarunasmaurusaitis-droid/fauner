@@ -58,10 +58,10 @@ function checkPet(d) {
 }
 
 const DEMO_MERCH = [
-  { id: 'fm-1', title: '„Fauner“ džemperis', category: 'Apranga', price: 38, stock: 0, summary: 'Jaukus kasdienis džemperis su „Fauner“ simbolika.', image: './js/art/hoodie.jpeg', sort: 1 },
-  { id: 'fm-2', title: '„Fauner“ keraminis puodelis', category: 'Puodeliai', price: 14, stock: 0, summary: 'Patogus puodelis rytinei kavai ar arbatai.', image: './js/art/mug.jpg', sort: 2 },
-  { id: 'fm-3', title: '„Fauner“ drobinis pirkinių maišelis', category: 'Maišeliai', price: 12, stock: 0, summary: 'Tvirtas daugkartinis krepšys su „Fauner“ logotipu.', image: './js/art/bag.jpg', sort: 3 },
-  { id: 'fm-4', title: '„Fauner“ lipdukų rinkinys', category: 'Lipdukai', price: 6, stock: 0, summary: 'Atsparūs drėgmei lipdukai nešiojamam kompiuteriui ar gertuvei.', image: './js/art/sticker.jpg', sort: 4 },
+  { id: 'fm-1', title: '„Fauner“ marškinėliai', category: 'Apranga', price: 38, stock: 0, summary: 'Balti medvilniniai marškinėliai su „Fauner“ gyvūnų piešiniu.', details: 'Medžiaga: 100 % medvilnė. Dydžiai: S, M, L, XL. Skalbti 30 °C temperatūroje, išverstus. Piešinys atspausdintas tiesioginės spaudos būdu, todėl ilgai neblunka.', image: './js/art/hoodie.jpeg', sort: 1 },
+  { id: 'fm-2', title: '„Fauner“ keraminis puodelis', category: 'Puodeliai', price: 14, stock: 0, summary: 'Patogus puodelis rytinei kavai ar arbatai.', details: 'Talpa: 330 ml. Keramika, tinka plauti indaplovėje ir šildyti mikrobangų krosnelėje. Piešinys atspausdintas abiejose pusėse.', image: './js/art/mug.jpg', sort: 2 },
+  { id: 'fm-3', title: '„Fauner“ drobinis pirkinių maišelis', category: 'Maišeliai', price: 12, stock: 0, summary: 'Tvirtas daugkartinis krepšys su „Fauner“ logotipu.', details: 'Medžiaga: storas medvilninis audinys. Dydis: 38 × 42 cm, ilgos rankenos, atlaiko iki 10 kg. Galima skalbti 30 °C temperatūroje.', image: './js/art/bag.jpg', sort: 3 },
+  { id: 'fm-4', title: '„Fauner“ lipdukų rinkinys', category: 'Lipdukai', price: 6, stock: 0, summary: 'Atsparūs drėgmei lipdukai nešiojamam kompiuteriui ar gertuvei.', details: 'Rinkinyje 6 vinilo lipdukai, 5–8 cm dydžio. Atsparūs vandeniui ir saulei, tinka nešiojamam kompiuteriui, gertuvei ar telefono dėklui.', image: './js/art/sticker.jpg', sort: 4 },
 ];
 
 export function createDemoApi() {

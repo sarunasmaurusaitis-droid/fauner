@@ -248,6 +248,8 @@ const routes = [
   [/^privatumas$/, info.renderPrivacy],
   [/^kontaktai$/, info.renderContacts],
   [/^parama$/, merch.render],
+  [/^parama\/preke\/([\w-]+)$/, merch.renderItem],
+  [/^parama\/pirkti\/([\w-]+)$/, merch.renderCheckout],
 ];
 
 let renderId = 0;

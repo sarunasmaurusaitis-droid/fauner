@@ -35,7 +35,7 @@ function readUrl() {
   if (q.get('q')) F.q = q.get('q');
   if (q.get('rusis')) F.species = q.get('rusis').split('|').filter(s => SPECIES.includes(s));
   if (q.get('misrunas') === '1') F.mixedOnly = true;
-  if (q.get('charakteris')) F.traits = q.get('charakteris').split('|');
+  if (q.get('charakteris')) { F.traits = q.get('charakteris').split('|'); F.moreFilters = true; }
   if (q.get('daugiau') === '1') F.moreFilters = true;
   if (q.get('veisle')) F.breeds = q.get('veisle').split('|');
   if (q.get('akys')) F.eyeColors = q.get('akys').split('|');
@@ -146,7 +146,6 @@ export async function render(box) {
         <label class="f-label">Amžius <span class="sub" id="age-lbl"></span></label>
         <div id="age"></div>
         <label class="f-label">Miestas ar rajonas</label><div id="city"></div>
-        <label class="f-label">Charakteris</label><div id="traits-f"></div>
 
         <div id="breed-box" ${F.mixedOnly ? 'hidden' : ''}>
           <label class="f-label">Veislė</label><div id="breed"></div>
@@ -164,6 +163,7 @@ export async function render(box) {
 
         <div id="mutt-box" hidden>
           <p class="sub small">Rodomi tik gyvūnai, kurių profilyje nurodytos pasirinktos savybės.</p>
+          <label class="f-label">Charakteris</label><div id="traits-f"></div>
           <label class="f-label">Akių spalvos</label><div id="eye-color"></div>
           <label class="f-label">Kailio spalva(-os)</label><div id="fur-color"></div>
           <label class="f-label">Dydis</label><div id="animal-height"></div>
@@ -232,6 +232,8 @@ export async function render(box) {
   $('#age-lbl', box).textContent = ageLabel(F.ageFrom, F.ageTo);
 
   function clearTraits() {
+    F.traits = [];
+    traitCombo.value = [];
     F.eyeColors = [];
     F.furColors = [];
     F.heights = [];
