@@ -1,6 +1,6 @@
 // Užklausa priglausti, žinutės ir pokalbis
-import { api } from '../api.js?v=13';
-import { esc, $, $$, icon, go, back, toast, ageText, breedText, ownerName, photo, requireLogin, timeAgo, confirmDialog, after, unread, avatarHtml } from '../app.js?v=13';
+import { api } from '../api.js?v=14';
+import { esc, $, $$, icon, go, back, toast, ageText, breedText, ownerName, photo, requireLogin, timeAgo, confirmDialog, after, unread, avatarHtml } from '../app.js?v=14';
 
 // Kas yra kita pokalbio pusė: „Prieglauda: Letenėlė“, „Globėjas: Tomas“ arba „Kandidatas: Ona“
 const otherSide = (r, iAmOwner) => iAmOwner

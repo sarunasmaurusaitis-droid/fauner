@@ -1,10 +1,10 @@
 // Skelbimai: skydelis / mano skelbimai, naujo skelbimo forma (4 žingsniai), redagavimas (vienas puslapis), kandidatai
-import { api } from '../api.js?v=13';
+import { api } from '../api.js?v=14';
 import { esc, $, $$, icon, go, back, toast, ageText, ageMonths, birthFrom, breedText, statusChip, photo, requireLogin,
-  confirmDialog, timeAgo, initial, isAdmin, plural } from '../app.js?v=13';
-import { reqChip, requestDetailsHtml } from './requests.js?v=13';
-import { CITIES, BREEDS, SPECIES, TRAITS, HEALTH, UNKNOWN_BREED, PHONE_RE, saleWords, EYE_COLORS, FUR_COLORS, ANIMAL_HEIGHT, FUR_TYPE, EAR_TYPE } from '../data.js?v=13';
-import { combo } from '../ui.js?v=13';
+  confirmDialog, timeAgo, initial, isAdmin, plural } from '../app.js?v=14';
+import { reqChip, requestDetailsHtml } from './requests.js?v=14';
+import { CITIES, BREEDS, SPECIES, TRAITS, HEALTH, UNKNOWN_BREED, PHONE_RE, saleWords, EYE_COLORS, FUR_COLORS, ANIMAL_HEIGHT, FUR_TYPE, EAR_TYPE } from '../data.js?v=14';
+import { combo } from '../ui.js?v=14';
 
 const STATUSES = ['Laukia namų', 'Rezervuotas', 'Rado namus'];
 const stClass = s => s === 'Laukia namų' ? 'st-wait' : s === 'Rezervuotas' ? 'st-res' : 'st-home';

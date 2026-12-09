@@ -1,8 +1,8 @@
 // Paieška ir filtrai (filtrai saugomi nuorodoje, todėl jais galima pasidalinti)
-import { api } from '../api.js?v=13';
-import { esc, $, $$, icon, petCard, bindHearts, ageMonths, plural } from '../app.js?v=13';
-import { CITIES, BREEDS, SPECIES, SPECIES_PLURAL, EYE_COLORS, FUR_COLORS, ANIMAL_HEIGHT, FUR_TYPE, EAR_TYPE, TRAITS } from '../data.js?v=13';
-import { combo, dualRange } from '../ui.js?v=13';
+import { api } from '../api.js?v=14';
+import { esc, $, $$, icon, petCard, bindHearts, ageMonths, plural } from '../app.js?v=14';
+import { CITIES, BREEDS, SPECIES, SPECIES_PLURAL, EYE_COLORS, FUR_COLORS, ANIMAL_HEIGHT, FUR_TYPE, EAR_TYPE, TRAITS } from '../data.js?v=14';
+import { combo, dualRange } from '../ui.js?v=14';
 
 const QUICK = [['', 'Visi'], ...SPECIES.map(s => [s, SPECIES_PLURAL[s]])];
 const TRAIT_SPECIES = ['Šuo', 'Katė'];
