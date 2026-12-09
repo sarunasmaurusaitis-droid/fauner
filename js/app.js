@@ -1,13 +1,13 @@
 // Fauner – maršrutizatorius, išdėstymas ir bendros pagalbinės funkcijos
-import { api, DEMO } from './api.js?v=13';
-import * as search from './pages/search.js?v=13';
-import * as pet from './pages/pet.js?v=13';
-import * as requests from './pages/requests.js?v=13';
-import * as listings from './pages/listings.js?v=13';
-import * as admin from './pages/admin.js?v=13';
-import * as account from './pages/account.js?v=13';
-import * as info from './pages/info.js?v=13';
-import * as merch from './pages/merch.js?v=13';
+import { api, DEMO } from './api.js?v=14';
+import * as search from './pages/search.js?v=14';
+import * as pet from './pages/pet.js?v=14';
+import * as requests from './pages/requests.js?v=14';
+import * as listings from './pages/listings.js?v=14';
+import * as admin from './pages/admin.js?v=14';
+import * as account from './pages/account.js?v=14';
+import * as info from './pages/info.js?v=14';
+import * as merch from './pages/merch.js?v=14';
 
 // ---------- Pagalbinės funkcijos ----------
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -295,9 +295,6 @@ export const after = (box, fn) => { box._after = fn; };
   renderFooter();
   api.onChange(async () => { await favs.load(); unread.refresh(); router(); });
   api.onRecovery(() => go('naujas-slaptazodis'));
-  $('#demo-reset')?.addEventListener('click', async () => {
-    if (await confirmDialog('Atkurti pradinius demonstracinius duomenis?', 'Atkurti')) { api.resetDemo(); go(''); }
-  });
   window.addEventListener('hashchange', () => { sessionStorage.setItem('fauner-nav', '1'); router(); });
   if (/type=recovery/.test(startHash)) go('naujas-slaptazodis');
   else if (/error_description/.test(startHash)) { toast(decodeURIComponent(startHash.match(/error_description=([^&]+)/)[1]).replace(/\+/g, ' '), 'err'); go(''); }
@@ -306,4 +303,4 @@ export const after = (box, fn) => { box._after = fn; };
   unread.refresh();
   setInterval(() => { if (!document.hidden) unread.refresh(); }, 30000);
   info.maybeShowIntro();
-})();
+})();

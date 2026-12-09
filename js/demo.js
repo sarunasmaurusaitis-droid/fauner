@@ -1,7 +1,7 @@
 // Demonstracinis režimas: tas pats API kaip api.js, bet duomenys laikomi naršyklės localStorage.
 // Naudojamas, kol config.js neįrašyti Supabase raktai. Demo paskyros: žr. README.
-import { compressImage } from './image.js?v=13';
-import { saleWords } from './data.js?v=13';
+import { compressImage } from './image.js?v=14';
+import { saleWords } from './data.js?v=14';
 
 const KEY = 'fauner-demo-v3';
 const U = id => `https://images.unsplash.com/photo-${id}?w=900&q=80`;
@@ -56,6 +56,13 @@ function checkPet(d) {
   if (!d.name?.trim() || (!d.mixed && !d.breed?.trim()) || !d.city?.trim() || !d.photos?.length || (d.description || '').trim().length < 20)
     throw new Error('Skelbime privalo būti vardas, veislė, miestas, bent viena nuotrauka ir aprašymas (bent 20 simbolių)');
 }
+
+const DEMO_MERCH = [
+  { id: 'fm-1', title: '„Fauner“ džemperis', category: 'Apranga', price: 38, stock: 0, summary: 'Jaukus kasdienis džemperis su „Fauner“ simbolika.', image: './js/art/hoodie.jpeg', sort: 1 },
+  { id: 'fm-2', title: '„Fauner“ keraminis puodelis', category: 'Puodeliai', price: 14, stock: 0, summary: 'Patogus puodelis rytinei kavai ar arbatai.', image: './js/art/mug.jpg', sort: 2 },
+  { id: 'fm-3', title: '„Fauner“ drobinis pirkinių maišelis', category: 'Maišeliai', price: 12, stock: 0, summary: 'Tvirtas daugkartinis krepšys su „Fauner“ logotipu.', image: './js/art/bag.jpg', sort: 3 },
+  { id: 'fm-4', title: '„Fauner“ lipdukų rinkinys', category: 'Lipdukai', price: 6, stock: 0, summary: 'Atsparūs drėgmei lipdukai nešiojamam kompiuteriui ar gertuvei.', image: './js/art/sticker.jpg', sort: 4 },
+];
 
 export function createDemoApi() {
   let db;
@@ -258,6 +265,8 @@ export function createDemoApi() {
     },
     async adminAllPets() { if (!isAdmin()) return wait([]); return wait(db.pets.slice().sort(byNew).map(withOwner)); },
     async adminHideUserPets(id, hidden) { db.pets.forEach(p => { if (p.owner_id === id) p.hidden = hidden; }); save(); return wait(); },
+    async listMerch() { db.merch ||= DEMO_MERCH.map(m => ({ ...m })); return wait(db.merch.map(m => ({ ...m }))); },
+    async updateMerch(id, patch) { if (!isAdmin()) throw new Error('Tik administratoriui'); db.merch ||= DEMO_MERCH.map(m => ({ ...m })); const m = db.merch.find(x => x.id === id); Object.assign(m, patch); save(); return wait({ ...m }); },
   };
   return api;
 }

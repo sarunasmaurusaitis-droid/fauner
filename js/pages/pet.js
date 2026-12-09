@@ -1,8 +1,8 @@
 // Gyvūno profilis, prieglaudos puslapis, išsaugoti gyvūnai, pranešimas apie skelbimą
-import { api } from '../api.js?v=13';
+import { api } from '../api.js?v=14';
 import { esc, $, $$, icon, go, back, toast, ageText, breedText, statusChip, ownerName, isVerified, photo, heartBtn, bindHearts,
-  favs, requireLogin, confirmDialog, initial, petCard, isAdmin, plural } from '../app.js?v=13';
-import { REPORT_REASONS } from '../data.js?v=13';
+  favs, requireLogin, confirmDialog, initial, petCard, isAdmin, plural } from '../app.js?v=14';
+import { REPORT_REASONS } from '../data.js?v=14';
 
 export async function render(box, id) {
   const p = await api.getPet(id);

@@ -1,14 +1,14 @@
 // Administravimas: tikrinami skelbimai, pranešimai, prieglaudų paraiškos, vartotojai, visi skelbimai
-import { api } from '../api.js?v=13';
-import { esc, $, $$, icon, go, toast, photo, timeAgo, ownerName, confirmDialog, promptDialog, requireLogin, isAdmin, ageText, breedText, statusChip, initial, plural } from '../app.js?v=13';
+import { api } from '../api.js?v=14';
+import { esc, $, $$, icon, go, toast, photo, timeAgo, ownerName, confirmDialog, promptDialog, requireLogin, isAdmin, ageText, breedText, statusChip, initial, plural } from '../app.js?v=14';
 
-const TABS = [['tikrinimas', 'Tikrinami skelbimai'], ['pranesimai', 'Pranešimai'], ['paraiskos', 'Prieglaudų paraiškos'], ['vartotojai', 'Vartotojai'], ['skelbimai', 'Visi skelbimai']];
+const TABS = [['tikrinimas', 'Tikrinami skelbimai'], ['pranesimai', 'Pranešimai'], ['paraiskos', 'Prieglaudų paraiškos'], ['vartotojai', 'Vartotojai'], ['skelbimai', 'Visi skelbimai'], ['parama', 'Parama ir atributika']];
 const ROLE = { user: 'Vartotojas', shelter: 'Prieglauda', admin: 'Administratorius' };
 
 export async function render(box, tab = 'tikrinimas') {
   if (!requireLogin()) return;
   if (!isAdmin()) { toast('Šis puslapis skirtas tik administratoriams'); go(''); return; }
-  const [pets, reports, apps, users] = await Promise.all([api.adminAllPets(), api.listReports(), api.listApplications(), api.adminUsers()]);
+  const [pets, reports, apps, users, merch] = await Promise.all([api.adminAllPets(), api.listReports(), api.listApplications(), api.adminUsers(), api.listMerch()]);
   const pending = pets.filter(p => p.review_status === 'pending');
   const counts = { tikrinimas: pending.length, pranesimai: reports.filter(r => r.status === 'Nauja').length, paraiskos: apps.filter(a => a.status === 'Laukia').length };
   box.innerHTML = `
@@ -197,5 +197,28 @@ export async function render(box, tab = 'tikrinimas') {
     };
     $('#pq', body).oninput = draw; $('#pf', body).onchange = draw;
     draw();
+  }
+
+  // ----- Parama ir atributika -----
+  if (tab === 'parama') {
+    const eur = n => Number(n).toLocaleString('lt-LT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    body.innerHTML = `<p class="sub">Atributikos kainos ir likučiai. Kai likutis 0, prekė rodoma kaip „Šiuo metu neturime“ ir jos negalima įsidėti į krepšelį. Tiesioginė parama kol kas pažymėta „Jau greitai“.</p>
+      ${merch.map(m => `
+        <form class="panel merch-admin row gap wrap" data-id="${esc(m.id)}">
+          <img src="${esc(m.image)}" alt="" class="merch-thumb">
+          <div class="grow min0"><b>${esc(m.title)}</b><span class="sub block">${esc(m.category)} · ${m.stock > 0 ? `liko ${m.stock} vnt.` : 'neturime'} · ${eur(m.price)}</span></div>
+          <label class="inline">Kaina, €<input class="input" type="number" name="price" min="0" step="0.01" value="${Number(m.price)}" required></label>
+          <label class="inline">Likutis, vnt.<input class="input" type="number" name="stock" min="0" step="1" value="${m.stock}" required></label>
+          <button class="btn primary sm" type="submit">Išsaugoti</button>
+        </form>`).join('')}`;
+    $$('.merch-admin', body).forEach(f => f.onsubmit = async e => {
+      e.preventDefault();
+      const d = new FormData(f), btn = $('button', f);
+      const price = Number(d.get('price')), stock = Math.floor(Number(d.get('stock')));
+      if (!(price >= 0) || !(stock >= 0)) { toast('Kaina ir likutis negali būti neigiami', 'err'); return; }
+      btn.disabled = true;
+      try { await api.updateMerch(f.dataset.id, { price, stock }); toast('Išsaugota'); reload(); }
+      catch (er) { btn.disabled = false; toast(er.message, 'err'); }
+    });
   }
 }

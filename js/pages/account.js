@@ -1,8 +1,8 @@
 // Paskyra: prisijungimas, registracija (18+), Google/Facebook, slaptažodžio atkūrimas, profilis, prieglaudos paraiška
-import { api, DEMO } from '../api.js?v=13';
-import { esc, $, $$, icon, go, toast, confirmDialog, requireLogin, initial, isAdmin } from '../app.js?v=13';
-import { CITIES } from '../data.js?v=13';
-import { combo } from '../ui.js?v=13';
+import { api, DEMO } from '../api.js?v=14';
+import { esc, $, $$, icon, go, toast, confirmDialog, requireLogin, initial, isAdmin } from '../app.js?v=14';
+import { CITIES } from '../data.js?v=14';
+import { combo } from '../ui.js?v=14';
 
 const ROLE_NAME = { user: 'Vartotojas', shelter: 'Prieglauda', admin: 'Administratorius' };
 const HERO = 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=900&q=80';
@@ -36,7 +36,7 @@ function bindSocial(root) {
   });
 }
 
-const demoHint = () => DEMO ? `<div class="notice small">Demonstracinis režimas: prisijunk su <b>gabija@demo.lt</b>, <b>letenele@demo.lt</b> (prieglauda), <b>ona@demo.lt</b> arba <b>admin@demo.lt</b>. Slaptažodis – bet koks.</div>` : '';
+const demoHint = () => '';
 
 const authShell = inner => `<div class="auth"><div class="auth-hero"><img src="${HERO}" alt=""></div><div class="auth-card">${inner}</div></div>`;
 
