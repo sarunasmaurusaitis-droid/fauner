@@ -9,7 +9,7 @@ const SUPPORT_AMOUNTS = [5, 10, 20, 50];
 
 // Fauner surinkta suma puslapio palaikymui
 const PAGE_FUND = {
-  raised: 640,
+  raised: 0,
   goal: 1000
 };
 
@@ -21,9 +21,9 @@ const FAUNER_MERCH = [
     title: '„Fauner“ marškinėliai',
     category: 'Apranga',
     price: 38,
-    inStock: true,
+    inStock: false,
     badge: '50% uždarbio keliaus paremti prieglaudoms',
-    summary: 'Jaukus kasdienis džemperis su „Fauner“ simbolika.',
+    summary: 'Jaukūs kasdieniai marškinėliai su „Fauner“ simbolika.',
     image: './js/art/hoodie.jpeg'
   },
   {
@@ -31,7 +31,7 @@ const FAUNER_MERCH = [
     title: '„Fauner“ keraminis puodelis',
     category: 'Puodeliai',
     price: 14,
-    inStock: true,
+    inStock: false,
     badge: '50% uždarbio keliaus paremti prieglaudoms',
     summary: 'Patogus puodelis rytinei kavai ar arbatai.',
     image: './js/art/mug.jpg'
@@ -41,7 +41,7 @@ const FAUNER_MERCH = [
     title: '„Fauner“ drobinis pirkinių maišelis',
     category: 'Maišeliai',
     price: 12,
-    inStock: true,
+    inStock: false,
     badge: '50% uždarbio keliaus paremti prieglaudoms',
     summary: 'Tvirtas daugkartinis krepšys su „Fauner“ logotipu.',
     image: './js/art/bag.jpg'
@@ -194,7 +194,7 @@ export async function render(box) {
         <!-- 2. ATTRIBUTIKA (50% uždarbio keliaus paremti prieglaudoms) -->
         <div class="merch-section-head">
           <div>
-            <h2>„Fauner“ atributika</h2>
+            <h2>„Fauner“ atributika (Jau greitai!)</h2>
             <p class="sub small">50% uždarbio keliaus paremti prieglaudoms</p>
           </div>
           <button type="button" class="btn ghost" id="copy-link">${icon('share')} Kopijuoti nuorodą</button>
