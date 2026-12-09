@@ -55,19 +55,22 @@ function merchCard(item) {
     <article class="card merch-card">
       <div class="merch-media">
         <img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy">
+        <div class="merch-overlay" aria-hidden="true">
+          <span class="merch-coming-soon">Coming soon</span>
+        </div>
       </div>
       <div class="merch-body">
         <div class="row between">
           <span class="sub small">${esc(item.category)}</span>
-          <strong class="merch-price">${eur(item.price)}</strong>
+          <strong class="merch-price">${item.price.toFixed(2)} €</strong>
         </div>
         <h3 class="merch-title">${esc(item.title)}</h3>
         <p class="sub small">${esc(item.summary)}</p>
         <div class="row between merch-actions">
           <span class="stock-pill ${item.inStock ? 'ok' : 'out'}">
-            ${item.inStock ? `Liko ${item.stock} vnt.` : 'Šiuo metu neturime'}
+            ${item.inStock ? 'Yra sandėlyje' : 'Šiuo metu neturime'}
           </span>
-          ${item.inStock ? `<button type="button" class="btn primary" data-buy="${esc(item.id)}">Į krepšelį</button>` : ''}
+          
         </div>
       </div>
     </article>
@@ -106,7 +109,7 @@ export async function render(box) {
 
         <div class="panel support-banner soon">
           <div class="support-top">
-            <img src="./js/art/Puffy_support.GIF" alt="" class="support-gif">
+            <img src="./js/art/Puffy_support.gif" alt="" class="support-gif">
             <div class="support-info">
               <span class="support-eyebrow">${icon('paw')} Parama „Fauner“ ir prieglaudoms</span>
               <h1 class="support-title">Jau greitai</h1>
@@ -118,7 +121,7 @@ export async function render(box) {
         <!-- 2. ATTRIBUTIKA (50% uždarbio keliaus paremti prieglaudoms) -->
         <div class="merch-section-head">
           <div>
-            <h2>„Fauner“ atributika</h2>
+            <h2>„Fauner“ atributika (Jau greitai!)</h2>
             <p class="sub small">50% uždarbio keliaus paremti prieglaudoms</p>
           </div>
           <button type="button" class="btn ghost" id="copy-link">${icon('share')} Kopijuoti nuorodą</button>
@@ -217,4 +220,4 @@ export async function render(box) {
   };
 
   draw();
-}
+}

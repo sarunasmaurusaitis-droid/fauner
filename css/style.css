@@ -649,3 +649,23 @@ label.check input { position: absolute; left: 0; top: 0; margin: 0; }
 .support-banner.soon .support-gif { width: 160px; max-width: 40%; height: auto; flex: none; }
 .stock-pill { white-space: nowrap; }
 @media (max-width: 640px) { .merch-admin label.inline { width: calc(50% - 8px); } .merch-admin .grow { flex-basis: calc(100% - 72px); } }
+
+.merch-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.22);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.merch-coming-soon {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.48);
+  color: #111;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
