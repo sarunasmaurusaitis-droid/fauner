@@ -64,17 +64,17 @@ export async function renderForm(box, petId) {
           <label>Kur gyvens gyvūnas?
             <select class="input" name="housing" required><option value="">Pasirink</option>${options(['Butas', 'Namas su kiemu', 'Namas be kiemo', 'Kita'])}</select>
           </label>
-          <label>Ar gyvenamojoje vietoje leidžiama laikyti gyvūną?
-            <select class="input" name="permission" required><option value="">Pasirink</option>${options(['Taip', 'Ne', 'Nežinau'])}</select>
+          <label>Ar gyvenamojoje vietoje leidžiama laikyti gyvūną? <span class="opt">(nebūtina)</span>
+            <select class="input" name="permission"><option value="">Pasirink</option>${options(['Taip', 'Ne', 'Nežinau'])}</select>
           </label>
-          <label>Ar turi kitų augintinių?
-            <select class="input" name="has_pets" required><option value="">Pasirink</option>${options(['Taip', 'Ne'])}</select>
+          <label>Ar turi kitų augintinių? <span class="opt">(nebūtina)</span>
+            <select class="input" name="has_pets"><option value="">Pasirink</option>${options(['Taip', 'Ne'])}</select>
           </label>
-          <label>Kiek laiko per dieną gyvūnas paprastai būtų vienas?
-            <select class="input" name="alone" required><option value="">Pasirink</option>${options(['0–2 val.', '3–5 val.', '6–8 val.', 'Daugiau nei 8 val.'])}</select>
+          <label>Kiek laiko per dieną gyvūnas paprastai būtų vienas? <span class="opt">(nebūtina)</span>
+            <select class="input" name="alone"><option value="">Pasirink</option>${options(['0–2 val.', '3–5 val.', '6–8 val.', 'Daugiau nei 8 val.'])}</select>
           </label>
-          <label>Ar turi patirties prižiūrint gyvūnus?
-            <select class="input" name="experience" required><option value="">Pasirink</option>${options(['Taip', 'Ne'])}</select>
+          <label>Ar turi patirties prižiūrint gyvūnus? <span class="opt">(nebūtina)</span>
+            <select class="input" name="experience"><option value="">Pasirink</option>${options(['Taip', 'Ne'])}</select>
           </label>
           <label>Kodėl nori priglausti šį gyvūną?
             <textarea class="input" name="motivation" rows="4" required minlength="10" maxlength="1500" placeholder="Trumpai papasakok apie save ir kodėl pasirinkai šį gyvūną"></textarea>
@@ -102,9 +102,9 @@ export async function renderForm(box, petId) {
     try {
       const motivation = isShelter
         ? `${String(f.get('motivation') || '').trim()}${ANSWERS_SEPARATOR}${[
-            `Leidžiama laikyti gyvūnus: ${f.get('permission')}`,
-            `Vienas namuose: ${f.get('alone')}`,
-            `Patirtis: ${f.get('experience')}`,
+            ...(f.get('permission') ? [`Leidžiama laikyti gyvūnus: ${f.get('permission')}`] : []),
+            ...(f.get('alone') ? [`Vienas namuose: ${f.get('alone')}`] : []),
+            ...(f.get('experience') ? [`Patirtis: ${f.get('experience')}`] : []),
             ...(String(f.get('notes') || '').trim() ? [`Papildoma informacija: ${String(f.get('notes')).trim()}`] : []),
           ].join('\n')}`
         : String(f.get('message') || '').trim();

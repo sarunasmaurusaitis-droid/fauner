@@ -164,11 +164,13 @@ export async function render(box) {
         <div id="mutt-box" hidden>
           <p class="sub small">Rodomi tik gyvūnai, kurių profilyje nurodytos pasirinktos savybės.</p>
           <label class="f-label">Charakteris</label><div id="traits-f"></div>
+          <div id="look-box">
           <label class="f-label">Akių spalvos</label><div id="eye-color"></div>
           <label class="f-label">Kailio spalva(-os)</label><div id="fur-color"></div>
           <label class="f-label">Dydis</label><div id="animal-height"></div>
           <label class="f-label">Kailio tipas</label><div id="fur-type"></div>
           <label class="f-label">Ausys</label><div id="ear-type"></div>
+          </div>
         </div>
 
         <label class="f-label">Lytis</label>
@@ -232,8 +234,6 @@ export async function render(box) {
   $('#age-lbl', box).textContent = ageLabel(F.ageFrom, F.ageTo);
 
   function clearTraits() {
-    F.traits = [];
-    traitCombo.value = [];
     F.eyeColors = [];
     F.furColors = [];
     F.heights = [];
@@ -248,13 +248,9 @@ export async function render(box) {
 
   function syncTraitVisibility() {
     const canUseTraits = traitsAllowedForSpecies(F.species);
-    $('#more-wrap', box).hidden = !canUseTraits;
-    if (!canUseTraits) {
-      F.moreFilters = false;
-      $('#more', box).checked = false;
-      clearTraits();
-    }
-    $('#mutt-box', box).hidden = !(canUseTraits && F.moreFilters);
+    if (!canUseTraits) clearTraits();
+    $('#mutt-box', box).hidden = !F.moreFilters;
+    $('#look-box', box).hidden = !canUseTraits;
   }
 
   function setMuttMode(on) {
@@ -271,7 +267,7 @@ export async function render(box) {
   function setMoreFilters(on) {
     F.moreFilters = on;
     $('#more', box).checked = on;
-    if (!on) clearTraits();
+    if (!on) { clearTraits(); F.traits = []; traitCombo.value = []; }
     syncTraitVisibility();
   }
 

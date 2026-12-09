@@ -78,7 +78,7 @@ export async function render(box, id) {
         </div>
       </div>
     </div>
-    ${!mine && action.includes('id="adopt"') ? `<div class="adopt-bar only-mobile">${action.match(/<button[^>]*id="adopt"[^>]*>[^<]*<\/button>/)[0].replace('id="adopt"', 'data-adopt')}</div>` : ''}`;
+    ${!mine && action.includes('id="adopt"') ? `<div class="adopt-bar only-mobile">${action.match(/<button[^>]*id="adopt"[^>]*>[^<]*<\/button>/)[0].replace('id="adopt"', 'data-adopt')}${p.status === 'Rezervuotas' ? '<p class="sub small center">Gyvūnas rezervuotas. Stojant į eilę, globėjas parašys, jei gyvūnas vėl bus laisvas.</p>' : ''}</div>` : ''}`;
 
   bindHearts(box);
   $$('[data-back]', box).forEach(b => b.onclick = () => back(''));
