@@ -3,6 +3,8 @@ import { api } from '../api.js?v=13';
 import { esc, $, $$, icon, toast, plural } from '../app.js?v=13';
 import { combo } from '../ui.js?v=13';
 
+const eur = n => n.toLocaleString('lt-LT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+
 const CATEGORIES = ['Visi', 'Apranga', 'Puodeliai', 'Maišeliai', 'Lipdukai'];
 const SHELTERS = ['Kauno letenėlė', 'Vilniaus širdis', 'Klaipėdos uostas', 'Šiaulių letena', 'Panevėžio draugai'];
 const SUPPORT_AMOUNTS = [5, 10, 20, 50];
@@ -117,7 +119,7 @@ function merchCard(item) {
       <div class="merch-body">
         <div class="row between">
           <span class="sub small">${esc(item.category)}</span>
-          <strong class="merch-price">${item.price.toFixed(2)} €</strong>
+          <strong class="merch-price">${eur(item.price)}</strong>
         </div>
         <h3 class="merch-title">${esc(item.title)}</h3>
         <p class="sub small">${esc(item.summary)}</p>
@@ -169,10 +171,10 @@ export async function render(box) {
         <!-- 1. VIRŠUS: GIF + puslapio rėmimo juosta ir surinkta suma -->
         <div class="panel support-banner">
           <div class="support-top">
-            <img src="./js/art/Puffy_support.gif" alt="Žaismingas gyvūnėlis" class="support-gif">
+            <img src="./js/art/Puffy_support.GIF" alt="Žaismingas gyvūnėlis" class="support-gif">
             <div class="support-info">
               <span class="support-eyebrow">${icon('paw')} Palaikyk „Fauner“ puslapį</span>
-              <h1 class="support-title">Surinkta: <span id="raised-amount">${raisedTotal.toFixed(2)} €</span> <span class="sub small">iš ${PAGE_FUND.goal.toFixed(2)} € tikslo</span></h1>
+              <h1 class="support-title">Surinkta: <span id="raised-amount">${eur(raisedTotal)}</span> <span class="sub small">iš ${eur(PAGE_FUND.goal)} tikslo</span></h1>
               <div class="support-bar" aria-hidden="true">
                 <div class="support-bar-fill" id="raised-bar" style="width:${pct()}%"></div>
               </div>
@@ -255,7 +257,7 @@ export async function render(box) {
   });
 
   function updateRaisedUi() {
-    $('#raised-amount', box).textContent = `${raisedTotal.toFixed(2)} €`;
+    $('#raised-amount', box).textContent = `${eur(raisedTotal)}`;
     $('#raised-bar', box).style.width = `${pct()}%`;
   }
 
@@ -321,7 +323,7 @@ export async function render(box) {
     if (!amt) return toast('Įvesk teigiamą sumą', 'err');
     raisedTotal += amt;
     updateRaisedUi();
-    toast(`Ačiū! Surinkta suma atnaujinta (+${amt.toFixed(2)} €)`);
+    toast(`Ačiū! Surinkta suma atnaujinta (+${eur(amt)})`);
   };
 
   $('#shelter-amt', box).oninput = e => {
@@ -332,7 +334,7 @@ export async function render(box) {
     const amt = Math.max(1, Number($('#shelter-amt', box).value) || 0);
     if (!F.selectedShelter) return toast('Pirma pasirink prieglaudą', 'err');
     if (!amt) return toast('Įvesk teigiamą paramos sumą', 'err');
-    toast(`Parama (${amt.toFixed(2)} €) skirta prieglaudai „${F.selectedShelter}“!`);
+    toast(`Parama (${eur(amt)}) skirta prieglaudai „${F.selectedShelter}“!`);
   };
 
   $('#q', box).oninput = e => { F.q = e.target.value; draw(); };
@@ -360,4 +362,4 @@ export async function render(box) {
   };
 
   draw();
-}
+}

@@ -1,7 +1,7 @@
 // Paieška ir filtrai (filtrai saugomi nuorodoje, todėl jais galima pasidalinti)
 import { api } from '../api.js?v=13';
 import { esc, $, $$, icon, petCard, bindHearts, ageMonths, plural } from '../app.js?v=13';
-import { CITIES, BREEDS, SPECIES, SPECIES_PLURAL, EYE_COLORS, FUR_COLORS, ANIMAL_HEIGHT, FUR_TYPE, EAR_TYPE } from '../data.js?v=13';
+import { CITIES, BREEDS, SPECIES, SPECIES_PLURAL, EYE_COLORS, FUR_COLORS, ANIMAL_HEIGHT, FUR_TYPE, EAR_TYPE, TRAITS } from '../data.js?v=13';
 import { combo, dualRange } from '../ui.js?v=13';
 
 const QUICK = [['', 'Visi'], ...SPECIES.map(s => [s, SPECIES_PLURAL[s]])];
@@ -12,6 +12,7 @@ const DEF = () => ({
   species: [],
   breeds: [],
   mixedOnly: false,
+  traits: [],
   moreFilters: false,
   eyeColors: [],
   furColors: [],
@@ -34,6 +35,7 @@ function readUrl() {
   if (q.get('q')) F.q = q.get('q');
   if (q.get('rusis')) F.species = q.get('rusis').split('|').filter(s => SPECIES.includes(s));
   if (q.get('misrunas') === '1') F.mixedOnly = true;
+  if (q.get('charakteris')) F.traits = q.get('charakteris').split('|');
   if (q.get('daugiau') === '1') F.moreFilters = true;
   if (q.get('veisle')) F.breeds = q.get('veisle').split('|');
   if (q.get('akys')) F.eyeColors = q.get('akys').split('|');
@@ -63,6 +65,7 @@ function writeUrl(F) {
   if (F.q) q.set('q', F.q);
   if (F.species.length) q.set('rusis', F.species.join('|'));
   if (F.mixedOnly) q.set('misrunas', '1');
+  if (F.traits.length) q.set('charakteris', F.traits.join('|'));
   if (F.moreFilters) q.set('daugiau', '1');
   if (F.breeds.length) q.set('veisle', F.breeds.join('|'));
   if (F.eyeColors.length) q.set('akys', F.eyeColors.join('|'));
@@ -106,6 +109,7 @@ function apply(pets, F) {
       ].join(' ').toLowerCase().includes(q)) &&
       (!F.species.length || F.species.includes(p.species)) &&
       (!F.mixedOnly || p.mixed) &&
+      F.traits.every(t => (p.traits || []).includes(t)) &&
       (F.mixedOnly || !F.breeds.length || F.breeds.includes(p.breed)) &&
       (!checkTraits || (
         hasAny(F.eyeColors, p.eye_color) &&
@@ -142,6 +146,7 @@ export async function render(box) {
         <label class="f-label">Amžius <span class="sub" id="age-lbl"></span></label>
         <div id="age"></div>
         <label class="f-label">Miestas ar rajonas</label><div id="city"></div>
+        <label class="f-label">Charakteris</label><div id="traits-f"></div>
 
         <div id="breed-box" ${F.mixedOnly ? 'hidden' : ''}>
           <label class="f-label">Veislė</label><div id="breed"></div>
@@ -178,7 +183,7 @@ export async function render(box) {
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:nowrap">
           <h1 style="margin:0;white-space:nowrap">Rask naują draugą</h1>
           <button type="button" id="silly-gif" aria-label="Žaismingas animuotas paveiksliukas" title="Paspausk mane!" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;flex-shrink:0">
-            <img src="./js/art/Puffy_wag.gif" alt="" style="width:120px;height:120px;object-fit:contain">
+            <img src="./js/art/Puffy_wag.GIF" alt="" style="width:120px;height:120px;object-fit:contain">
           </button>
           <span class="sub small" id="silly-msg"></span>
         </div>
@@ -204,6 +209,7 @@ export async function render(box) {
   $('#sort', box).value = F.sort;
 
   const breedOptions = () => [...new Set((F.species.length ? F.species : SPECIES).flatMap(s => BREEDS[s] || []))].sort((a, b) => a.localeCompare(b, 'lt'));
+  const traitCombo = combo($('#traits-f', box), { options: TRAITS, value: F.traits, multi: true, allLabel: 'Bet koks', onChange: v => { F.traits = v; draw(); } });
   const cityCombo = combo($('#city', box), { options: CITIES, value: F.cities, multi: true, allLabel: 'Visa Lietuva', onChange: v => { F.cities = v; draw(); } });
   const breedCombo = combo($('#breed', box), { options: breedOptions(), value: F.breeds, multi: true, allLabel: 'Visos veislės', onChange: v => { F.breeds = v; draw(); } });
   const eyeCombo = combo($('#eye-color', box), { options: EYE_COLORS, value: F.eyeColors, multi: true, allLabel: 'Visos', onChange: v => { F.eyeColors = v; draw(); } });
@@ -277,7 +283,7 @@ export async function render(box) {
     bindHearts(grid);
     $$('[data-clear]', grid).forEach(b => (b.onclick = clear));
 
-    const n = F.breeds.length + F.cities.length + (F.mixedOnly ? 1 : 0) + (F.moreFilters ? 1 : 0) +
+    const n = F.breeds.length + F.cities.length + F.traits.length + (F.mixedOnly ? 1 : 0) + (F.moreFilters ? 1 : 0) +
       F.eyeColors.length + F.furColors.length + F.heights.length + F.furTypes.length + F.earTypes.length +
       (F.sex ? 1 : 0) + (F.ageFrom > 0 || F.ageTo < AGE_MAX ? 1 : 0) + (!F.reserved) + F.found + F.verified;
     const badge = $('#fcount', box);
@@ -293,6 +299,7 @@ export async function render(box) {
     Object.assign(F, DEF());
     $('#q', box).value = '';
     cityCombo.value = [];
+    F.traits = []; traitCombo.value = [];
     breedCombo.setOptions(breedOptions());
     breedCombo.value = [];
     clearTraits();
